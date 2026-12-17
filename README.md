@@ -1,36 +1,77 @@
-# Sistema de gestión de emergencias hospitalarias
+# Hospital Emergency Management System
 
-Aplicación académica de escritorio en Java Swing que simula el flujo de atención en una sala de emergencias, desde el registro del paciente hasta la consulta de su historial. También incluye un módulo de farmacia y reportes operativos.
+An academic desktop application developed in Java Swing that 
+simulates emergency department operations, from patient 
+registration and priority-based care to medical record 
+management, pharmacy operations, and operational reporting.
 
-## Cómo funciona
+## Technologies and Data Structures
 
-| Etapa | Qué hace el sistema | Implementación |
-| --- | --- | --- |
-| Registro y espera | Registra al paciente, valida que su ID sea único y lo asigna a la cola de urgencia alta, media o baja. | `GestorPaciente` y tres instancias de `ColaPaciente`. |
-| Atención | Atiende primero la cola de mayor urgencia. Dentro de cada nivel, respeta el orden de llegada. | Colas FIFO y una lista enlazada en `ListaAtencion`. |
-| Historial clínico | Al finalizar la atención, incorpora al paciente al historial y permite buscarlo por ID o listar los registros en orden. | `HistorialPaciente` y `ArbolHistorialClinico`, un árbol binario de búsqueda. |
-| Farmacia | Registra recetas para pacientes existentes. La receta pendiente más reciente se entrega primero. | `Farmacia` y `Pilareceta`, una pila LIFO. |
-| Reportes | Muestra pacientes atendidos y pendientes por urgencia, el paciente con mayor tiempo de espera y el medicamento más entregado. | `ReportesGenerales` consulta las colas, el historial y los datos de farmacia. |
+- Java 21
+- Java Swing
+- Apache NetBeans
+- FIFO Queues
+- Linked Lists
+- LIFO Stacks
+- Binary Search Trees (BST)
+- File-Based Data Persistence
 
-Al salir con la opción **12**, el programa guarda las colas, los pacientes en atención, el historial, las recetas pendientes y los totales de medicamentos entregados en `sistema.txt`. Al volver a abrirlo, recupera los registros y reconstruye el árbol del historial clínico.
+## System Functionality
 
-## Cómo ejecutarlo
+| Module | Description | Implementation |
+|---|---|---|
+| Patient Registration | Registers patients, validates unique IDs, and assigns them to high, medium, or low-priority queues. | `GestorPaciente` and `ColaPaciente` |
+| Patient Care | Prioritizes patients by urgency while maintaining their arrival order within each priority level. | FIFO queues and `ListaAtencion` |
+| Medical Records | Stores completed patient records and supports ID-based searches and ordered record retrieval. | `HistorialPaciente` and `ArbolHistorialClinico` |
+| Pharmacy | Manages patient prescriptions using a last-in, first-out approach. | `Farmacia` and `Pilareceta` |
+| Operational Reports | Displays patient statistics by urgency, the longest-waiting patient, and the most frequently dispensed medication. | `ReportesGenerales` |
 
-**Requisitos:** Java 21 y un equipo con interfaz gráfica para mostrar las ventanas de Swing.
+## Data Persistence
 
-1. [Descargue el archivo comprimido](https://raw.githubusercontent.com/AlejandroBaula98/Proyecto-emergencias-hospitalarias/main/EST_Datos_Proyecto_Emergencias.rar) y extraiga su contenido.
-2. Abra una terminal dentro de la carpeta `EST_Datos_ProyectoAv1_Emergencias`.
-3. Ejecute el siguiente comando.
+When exiting through option 12, the application saves patient 
+queues, patients receiving care, medical records, pending 
+prescriptions, and medication statistics to `sistema.txt`.
 
-   ```bash
-   java -jar dist/EST_Datos_ProyectoAv1_Emergencias.jar
-   ```
+Upon restarting, the application restores the saved data and 
+reconstructs the medical records binary search tree.
 
-También puede abrir la carpeta del proyecto en Apache NetBeans, seleccionar JDK 21 y usar **Run Project**. La clase principal es `est_datos_proyectoav1_emergencias.Main`.
+## Getting Started
 
-## Recorrido de prueba
+### Requirements
 
-1. Con las colas vacías, use la opción **1** para registrar dos pacientes ficticios. Registre primero uno con urgencia **Baja** y luego otro con urgencia **Alta**.
-2. Seleccione la opción **3** y compruebe que el paciente de urgencia **Alta** pasa primero a atención.
-3. Use la opción **4** para finalizar su atención.
-4. Entre en **10. Historial clínico** y seleccione **2. Buscar paciente por ID** para verificar que el registro quedó en el historial.
+- Java 21
+- A graphical desktop environment
+
+### Running the Application
+
+1. Download and extract `EST_Datos_Proyecto_Emergencias.rar`.
+2. Open a terminal inside the 
+   `EST_Datos_ProyectoAv1_Emergencias` directory.
+3. Run the following command:
+
+```bash
+java -jar dist/EST_Datos_ProyectoAv1_Emergencias.jar
+```
+
+Alternatively, open the project in Apache NetBeans, select 
+JDK 21, and click **Run Project**.
+
+Main class: `est_datos_proyectoav1_emergencias.Main`
+
+## Testing the Application
+
+1. Register two fictional patients using option 1, starting 
+   with a low-priority patient followed by a high-priority 
+   patient.
+2. Select option 3 and verify that the high-priority patient 
+   receives care first.
+3. Select option 4 to complete the patient's care.
+4. Navigate to the medical records module (option 10) and 
+   search for the patient by ID (option 2).
+
+## Project Objective
+
+Demonstrate the practical implementation of fundamental 
+data structures, object-oriented programming, priority-based 
+processing, graphical user interfaces, and persistent data 
+management within a simulated healthcare environment.
