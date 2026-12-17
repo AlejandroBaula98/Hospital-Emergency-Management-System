@@ -1,0 +1,5 @@
+COLA_MEDIA|2|Mavel|34|Embarazo|Media|06:34:09
+COLA_BAJA|4|Gerson|32|Gripe|Baja|06:33:48
+ATENCION|15|Alejandro|28|apendicitis|Alta|06:34:44
+HISTORIAL|10|Tiago|1|Otitis|Alta|06:33:30
+MEDICAMENTO|ibuprofeno|1
